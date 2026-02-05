@@ -1,0 +1,14 @@
+
+<div class="p-4">
+  <h1 class="text-center fw-bold mb-2"> Pokemon App</h1>
+  <app-search (onSearchPokemonEmmited)="searchPokemon($event)"></app-search>
+
+  <div class="row">
+    @for(pokemon of pokemonesFiltered(); track pokemon.id){
+      <div class="col-md-3 mb-4">
+        <app-pokemon-list [pokemon]="pokemon" (click)="openModal(pokemon)"></app-pokemon-list>
+      </div>
+    }
+
+  </div>
+</div>
